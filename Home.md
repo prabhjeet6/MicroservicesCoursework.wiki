@@ -9,4 +9,4 @@ Fault Tolerance: Determines tolerance of a system to a fault (The whole system g
 Resilience: How many faults can a system tolerate.
 
 Spring Cloud Technologies for implementing different Patterns of MSA
-Netflix Eureka: Service discovery and Service registry for resilient mid-tier load balancing and failover.
+Netflix Eureka: Service discovery and Service registry for resilient mid-tier load balancing and failover. Uses Client side Service discovery.
