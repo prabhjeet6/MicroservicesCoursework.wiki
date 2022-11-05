@@ -13,9 +13,15 @@ Netflix Eureka: Service discovery and Service registry for resilient mid-tier lo
 
 What happens if discovery server is down?
 Eureka's High Availability is achieved at two levels:
+
 Eureka can be deployed as a cluster of servers. In case, one of these Eureka discovery servers crash, clients can still connect to the remaining Eureka servers and discover other services.
+
 Client Side Caching: Clients retrieve and cache registry information from Eureka server. In case all Eureka servers crash, clients still posses the last healthy snapshot of the registry by default.
 
 We can have multiple instances of microservices running and have them load balanced in order to avoid   having a single instance of microservice running, which going down may result in a fault. 
+
+If a particular microservice is slow, It can lead to other microservices being slow. This can happen because an application(Microservice) running on a webserver can handle a finite number of requests in the form of threads in its thread pool. if a microservice's API is calling a slow microservice and an efficient microservice too, then, the threads with requests going to slow microservice will not be released on time causing the thread pool to fill and in turn the efficient microservice will have to wait for making a request and getting a thread allocated for its request, hence making it slow too.
+
+  
 
 
