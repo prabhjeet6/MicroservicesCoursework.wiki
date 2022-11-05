@@ -19,21 +19,18 @@ If a particular microservice is slow, It can lead to other microservices being s
 A possible solution to the above problem is using timeouts: Cancel the requests that take longer than a defined timeout
 
 Example:
-@LoadBalanced
-	@Bean
-	public RestTemplate getRestTemplate() {
-		// Setting timeout limit for RestTemplate so that interacting with slow
-		// microservices does not make other calls from this microservice slow due to
-		// threadpool getting consumed.
 
-		HttpComponentsClientHttpRequestFactory clientHttpRequestFactory = new HttpComponentsClientHttpRequestFactory();
-		clientHttpRequestFactory.setConnectTimeout(3000);
-		
-		// setting 3 seconds time out in HttpComponentsClientHttpRequestFactory
-		// reference and passing it to RestTemplate
-		return new RestTemplate(clientHttpRequestFactory);
-	} 
+ @LoadBalanced 
+ @Bean 
+public RestTemplate getRestTemplate() { 
 
-While the above solution is handy, It does not particularly solve the problem in scenarios where the rate of requests from  slow microservice are more than the rate at which requests are getting timed out. Here the concept of Circuit breaker Pattern comes in.
+	HttpComponentsClientHttpRequestFactory clientHttpRequestFactory = new HttpComponentsClientHttpRequestFactory();
+	clientHttpRequestFactory.setConnectTimeout(3000);
+	
+	// setting 3 seconds time out in HttpComponentsClientHttpRequestFactory
+	// reference and passing it to RestTemplate
+	return new RestTemplate(clientHttpRequestFactory);
+} 
+While the above solution is handy, It does not particularly solve the problem in scenarios where the rate of requests from slow microservice are more than the rate at which requests are getting timed out. Here the concept of Circuit breaker Pattern comes in.
 
 Circuit Breaker Pattern:
