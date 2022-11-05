@@ -1,27 +1,39 @@
 Reading List
 
-https://wso2.com/whitepapers/microservices-in-practice-key-architectural-concepts-of-an-msa/#71
-https://www.edureka.co/blog/microservices-design-patterns
-https://www.youtube.com/watch?v=o36vWQCRrp0
-https://www.youtube.com/c/JavaBrainsChannel/playlists?view=50&sort=dd&shelf_id=4
+https://wso2.com/whitepapers/microservices-in-practice-key-architectural-concepts-of-an-msa/#71 https://www.edureka.co/blog/microservices-design-patterns https://www.youtube.com/watch?v=o36vWQCRrp0 https://www.youtube.com/c/JavaBrainsChannel/playlists?view=50&sort=dd&shelf_id=4
 
-Fault Tolerance: Determines tolerance of a system to a fault (The whole system goes down | Part of system goes down | there is mechanism to handle the fault so that there is no perceived impact )
-Resilience: How many faults can a system tolerate.
+Fault Tolerance: Determines tolerance of a system to a fault (The whole system goes down | Part of system goes down | there is mechanism to handle the fault so that there is no perceived impact ) Resilience: How many faults can a system tolerate.
 
-Spring Cloud Technologies for implementing different Patterns of MSA.
-Netflix Eureka: Service discovery and Service registry for resilient mid-tier load balancing and failover. Uses Client side Service discovery. Microservices are marked as   Eureka Client by providing Eureka Client dependency and a separate Eureka discovery server is maintained with Eureka server dependency. Please note that both Eureka Clients and Eureka Servers can have multiple instances running. 
+Spring Cloud Technologies for implementing different Patterns of MSA. Netflix Eureka: Service discovery and Service registry for resilient mid-tier load balancing and failover. Uses Client side Service discovery. Microservices are marked as Eureka Client by providing Eureka Client dependency and a separate Eureka discovery server is maintained with Eureka server dependency. Please note that both Eureka Clients and Eureka Servers can have multiple instances running.
 
-What happens if discovery server is down?
-Eureka's High Availability is achieved at two levels:
+What happens if discovery server is down? Eureka's High Availability is achieved at two levels:
 
 Eureka can be deployed as a cluster of servers. In case, one of these Eureka discovery servers crash, clients can still connect to the remaining Eureka servers and discover other services.
 
 Client Side Caching: Clients retrieve and cache registry information from Eureka server. In case all Eureka servers crash, clients still posses the last healthy snapshot of the registry by default.
 
-We can have multiple instances of microservices running and have them load balanced in order to avoid   having a single instance of microservice running, which going down may result in a fault. 
+We can have multiple instances of microservices running and have them load balanced in order to avoid having a single instance of microservice running, which going down may result in a fault.
 
 If a particular microservice is slow, It can lead to other microservices being slow. This can happen because an application(Microservice) running on a webserver can handle a finite number of requests in the form of threads in its thread pool. if a microservice's API is calling a slow microservice and an efficient microservice too, then, the threads with requests going to slow microservice will not be released on time causing the thread pool to fill and in turn the efficient microservice will have to wait for making a request and getting a thread allocated for its request, hence making it slow too.
 
-  
+A possible solution to the above problem is using timeouts: Cancel the requests that take longer than a defined timeout
 
+Example:
+@LoadBalanced
+	@Bean
+	public RestTemplate getRestTemplate() {
+		// Setting timeout limit for RestTemplate so that interacting with slow
+		// microservices does not make other calls from this microservice slow due to
+		// threadpool getting consumed.
 
+		HttpComponentsClientHttpRequestFactory clientHttpRequestFactory = new HttpComponentsClientHttpRequestFactory();
+		clientHttpRequestFactory.setConnectTimeout(3000);
+		
+		// setting 3 seconds time out in HttpComponentsClientHttpRequestFactory
+		// reference and passing it to RestTemplate
+		return new RestTemplate(clientHttpRequestFactory);
+	} 
+
+While the above solution is handy, It does not particularly solve the problem in scenarios where the rate of requests from  slow microservice are more than the rate at which requests are getting timed out. Here the concept of Circuit breaker Pattern comes in.
+
+Circuit Breaker Pattern:
