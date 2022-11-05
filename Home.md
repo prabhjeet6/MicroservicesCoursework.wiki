@@ -1,6 +1,7 @@
 Reading List
 
-https://wso2.com/whitepapers/microservices-in-practice-key-architectural-concepts-of-an-msa/#71 https://www.edureka.co/blog/microservices-design-patterns https://www.youtube.com/watch?v=o36vWQCRrp0 https://www.youtube.com/c/JavaBrainsChannel/playlists?view=50&sort=dd&shelf_id=4
+https://wso2.com/whitepapers/microservices-in-practice-key-architectural-concepts-of-an-msa/#71 https://www.edureka.co/blog/microservices-design-patterns https://www.youtube.com/watch?v=o36vWQCRrp0 
+https://www.youtube.com/c/JavaBrainsChannel/playlists?view=50&sort=dd&shelf_id=4
 
 Fault Tolerance: Determines tolerance of a system to a fault (The whole system goes down | Part of system goes down | there is mechanism to handle the fault so that there is no perceived impact ) Resilience: How many faults can a system tolerate.
 
@@ -20,17 +21,21 @@ A possible solution to the above problem is using timeouts: Cancel the requests 
 
 Example:
 
- @LoadBalanced 
- @Bean 
-public RestTemplate getRestTemplate() { 
+@LoadBalanced @Bean public RestTemplate getRestTemplate() {
 
-	HttpComponentsClientHttpRequestFactory clientHttpRequestFactory = new HttpComponentsClientHttpRequestFactory();
-	clientHttpRequestFactory.setConnectTimeout(3000);
-	
-	// setting 3 seconds time out in HttpComponentsClientHttpRequestFactory
-	// reference and passing it to RestTemplate
-	return new RestTemplate(clientHttpRequestFactory);
-} 
-While the above solution is handy, It does not particularly solve the problem in scenarios where the rate of requests from slow microservice are more than the rate at which requests are getting timed out. Here the concept of Circuit breaker Pattern comes in.
+HttpComponentsClientHttpRequestFactory clientHttpRequestFactory = new HttpComponentsClientHttpRequestFactory();
+clientHttpRequestFactory.setConnectTimeout(3000);
 
-Circuit Breaker Pattern:
+// setting 3 seconds time out in HttpComponentsClientHttpRequestFactory
+// reference and passing it to RestTemplate
+return new RestTemplate(clientHttpRequestFactory);
+} While the above solution is handy, It does not particularly solve the problem in scenarios where the rate of requests from slow microservice are more than the rate at which requests are getting timed out. Here the concept of Circuit breaker Pattern comes in.
+
+Circuit Breaker Pattern: The Calling Microservice detects the slow response/issue. Deactivates the problem component so that it does not affect the downstream services .Provides a fall back response (Cached or Hardcoded).
+
+Parameters to consider for when the circuit should break.
+1. Last N requests to consider.
+2. How many of the N requests should fail.
+3. Request timeout duration.
+
+Spring Cloud uses Netflix Hystrix as technology to implement circuit breaker Pattern.
