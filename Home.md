@@ -7,3 +7,6 @@ https://www.youtube.com/c/JavaBrainsChannel/playlists?view=50&sort=dd&shelf_id=4
 
 Fault Tolerance: Determines tolerance of a system to a fault (The whole system goes down | Part of system goes down | there is mechanism to handle the fault so that there is no perceived impact )
 Resilience: How many faults can a system tolerate.
+
+Spring Cloud Technologies for implementing different Patterns of MSA
+Netflix Eureka: Service discovery and Service registry for resilient mid-tier load balancing and failover.
