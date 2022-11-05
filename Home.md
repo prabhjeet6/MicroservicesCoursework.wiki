@@ -11,4 +11,10 @@ Resilience: How many faults can a system tolerate.
 Spring Cloud Technologies for implementing different Patterns of MSA.
 Netflix Eureka: Service discovery and Service registry for resilient mid-tier load balancing and failover. Uses Client side Service discovery. Microservices are marked as   Eureka Client by providing Eureka Client dependency and a separate Eureka discovery server is maintained with Eureka server dependency. Please note that both Eureka Clients and Eureka Servers can have multiple instances running. 
 
+
+Eureka can be deployed as a cluster of servers. In case, one of these Eureka discovery servers crash, clients can still connect to the remaining Eureka servers and discover other services.
+Client Side Caching: Clients retrieve and cache registry information from Eureka server. In case all Eureka servers crash, clients still posses the last healthy snapshot of the registry by default.
+
 We can have multiple instances of microservices running and have them load balanced in order to avoid   having a single instance of microservice running, which going down may result in a fault. 
+
+
