@@ -1,7 +1,7 @@
 Reading List
 
-https://wso2.com/whitepapers/microservices-in-practice-key-architectural-concepts-of-an-msa/#71 https://www.edureka.co/blog/microservices-design-patterns https://www.youtube.com/watch?v=o36vWQCRrp0 
-https://www.youtube.com/c/JavaBrainsChannel/playlists?view=50&sort=dd&shelf_id=4
+https://wso2.com/whitepapers/microservices-in-practice-key-architectural-concepts-of-an-msa/#71 
+https://www.edureka.co/blog/microservices-design-patterns https://www.youtube.com/watch?v=o36vWQCRrp0 https://www.youtube.com/c/JavaBrainsChannel/playlists?view=50&sort=dd&shelf_id=4
 
 Fault Tolerance: Determines tolerance of a system to a fault (The whole system goes down | Part of system goes down | there is mechanism to handle the fault so that there is no perceived impact ) Resilience: How many faults can a system tolerate.
 
@@ -15,6 +15,8 @@ Client Side Caching: Clients retrieve and cache registry information from Eureka
 
 We can have multiple instances of microservices running and have them load balanced in order to avoid having a single instance of microservice running, which going down may result in a fault.
 
+Eureka Clients send heartbeats to let the Eureka discovery server know that they are alive.
+
 If a particular microservice is slow, It can lead to other microservices being slow. This can happen because an application(Microservice) running on a webserver can handle a finite number of requests in the form of threads in its thread pool. if a microservice's API is calling a slow microservice and an efficient microservice too, then, the threads with requests going to slow microservice will not be released on time causing the thread pool to fill and in turn the efficient microservice will have to wait for making a request and getting a thread allocated for its request, hence making it slow too.
 
 A possible solution to the above problem is using timeouts: Cancel the requests that take longer than a defined timeout
@@ -23,19 +25,15 @@ Example:
 
 @LoadBalanced @Bean public RestTemplate getRestTemplate() {
 
-HttpComponentsClientHttpRequestFactory clientHttpRequestFactory = new HttpComponentsClientHttpRequestFactory();
-clientHttpRequestFactory.setConnectTimeout(3000);
+HttpComponentsClientHttpRequestFactory clientHttpRequestFactory = new HttpComponentsClientHttpRequestFactory(); clientHttpRequestFactory.setConnectTimeout(3000);
 
-// setting 3 seconds time out in HttpComponentsClientHttpRequestFactory
-// reference and passing it to RestTemplate
-return new RestTemplate(clientHttpRequestFactory);
-} While the above solution is handy, It does not particularly solve the problem in scenarios where the rate of requests from slow microservice are more than the rate at which requests are getting timed out. Here the concept of Circuit breaker Pattern comes in.
+// setting 3 seconds time out in HttpComponentsClientHttpRequestFactory // reference and passing it to RestTemplate return new RestTemplate(clientHttpRequestFactory); } While the above solution is handy, It does not particularly solve the problem in scenarios where the rate of requests from slow microservice are more than the rate at which requests are getting timed out. Here the concept of Circuit breaker Pattern comes in.
 
 Circuit Breaker Pattern: The Calling Microservice detects the slow response/issue. Deactivates the problem component so that it does not affect the downstream services .Provides a fall back response (Cached or Hardcoded).
 
 Parameters to consider for when the circuit should break.
-1. Last N requests to consider.
-2. How many of the N requests should fail.
-3. Request timeout duration.
 
+Last N requests to consider.
+How many of the N requests should fail.
+Request timeout duration.
 Spring Cloud uses Netflix Hystrix as technology to implement circuit breaker Pattern.
