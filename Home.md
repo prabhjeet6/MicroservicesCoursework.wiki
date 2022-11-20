@@ -86,3 +86,5 @@ We added following dependencies in Microservices that contain Hystrix circuit br
 			<version>2.2.10.RELEASE</version> 
 		</dependency>
 ```
+
+In addition we add we add the `@EnableHystrixDashboard` annotation in the microservice main Configuration class and further, we add `management.endpoints.web.exposure.include=hystrix.stream` property in application.properties file.
