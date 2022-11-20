@@ -24,7 +24,7 @@ A possible solution to the above problem is using timeouts: Cancel the requests 
 
 Example:
 
-`
+```
 @LoadBalanced
 @Bean 
 public RestTemplate getRestTemplate() { 
@@ -33,7 +33,7 @@ public RestTemplate getRestTemplate() {
  // setting 3 seconds time out in HttpComponentsClientHttpRequestFactory reference and passing it to RestTemplate. 
  return new RestTemplate(clientHttpRequestFactory); 
  } 
- `
+ ```
 While the above solution is handy, It does not particularly solve the problem in scenarios where the rate of requests from slow microservice are more than the rate at which requests are getting timed out. Here the concept of Circuit breaker Pattern comes in.
 
 Circuit Breaker Pattern: The Calling Microservice detects the slow response/issue. Deactivates the problem component so that it does not affect the downstream services .Provides a fall back response (Cached or Hardcoded).
@@ -48,12 +48,13 @@ Below is an example of configuring Hystrix and using Bulk Head Pattern `
 ```
 @HystrixCommand(fallbackMethod = "getFallbackUserRating",
 
-		  // Configuring Hystrix Properties to implement Bulk Head Pattern. According to
-		 // Bulk Head Pattern, We create separate thread pools for each micro-service
-		// restTemplate calls, so, that the slow microservice does not consume all
-	       // threads rendering normal service to eventually become slow due to thread pool
-	      // getting consumed due to slow service.Instead it has its separate thread pool.
-		 
+		 /**
+			 * Configuring Hystrix Properties to implement Bulk Head Pattern. According to
+			 * Bulk Head Pattern, We create separate thread pools for each micro-service
+			 * restTemplate calls, so, that the slow microservice does not consume all
+			 * threads rendering normal service to eventually become slow due to thread pool
+			 * getting consumed due to slow service.Instead it has its separate thread pool.
+			 **/
 		threadPoolKey = "UserRatingPool", threadPoolProperties = {
 				// number of concurrent threads microservice call allows
 				@HystrixProperty(name = "coreSize", value = "20"),
