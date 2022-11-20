@@ -24,14 +24,16 @@ If a particular microservice is slow, It can lead to other microservices being s
 A possible solution to the above problem is using timeouts: Cancel the requests that take longer than a defined timeout
 
 Example:
--
-@LoadBalanced @Bean public RestTemplate getRestTemplate() {
+`
+@LoadBalanced
+ @Bean
+ public RestTemplate getRestTemplate() {
   HttpComponentsClientHttpRequestFactory clientHttpRequestFactory = new HttpComponentsClientHttpRequestFactory(); 
   clientHttpRequestFactory.setConnectTimeout(3000);
   // setting 3 seconds time out in HttpComponentsClientHttpRequestFactory reference and passing it to RestTemplate 
   return new RestTemplate(clientHttpRequestFactory);
 } 
--
+`
 While the above solution is handy, It does not particularly solve the problem in scenarios where the rate of requests from slow microservice are more than the rate at which requests are getting timed out. Here the concept of Circuit breaker Pattern comes in.
 
 Circuit Breaker Pattern: The Calling Microservice detects the slow response/issue. Deactivates the problem component so that it does not affect the downstream services .Provides a fall back response (Cached or Hardcoded).
@@ -47,7 +49,7 @@ We need to separate out microservice calls and their fallback methods into their
 when Spring calls and API wrapped with Hystrix, it gets the Hystrix's proxy instance and it is able to call the fallback method, but, in this particular case, two Hystrix circuit breakers were present in the same API class. When Spring calls the API, it gets the API instance instead of Hystrix proxy,(probably, because it is not able to decide as to which of the two Hystrix circuit breakers will create proxy instance here to be returned to the external call ) which is not able to call fallback methods.
 
 Below is an example of configuring Hystrix and using Bulk Head Pattern
--
+`
 @HystrixCommand(fallbackMethod = "getFallbackUserRating",
 			/**
 			 * Configuring Hystrix Properties to implement Bulk Head Pattern. According to
@@ -69,4 +71,4 @@ Below is an example of configuring Hystrix and using Bulk Head Pattern
 	public UserRating getUserRating(String userId) {
         ...
        }
--
+`
