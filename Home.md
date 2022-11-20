@@ -24,6 +24,7 @@ If a particular microservice is slow, It can lead to other microservices being s
 A possible solution to the above problem is using timeouts: Cancel the requests that take longer than a defined timeout
 
 Example:
+
 `
 @LoadBalanced
  @Bean
@@ -51,13 +52,13 @@ when Spring calls and API wrapped with Hystrix, it gets the Hystrix's proxy inst
 Below is an example of configuring Hystrix and using Bulk Head Pattern
 `
 @HystrixCommand(fallbackMethod = "getFallbackUserRating",
-			/**
-			 * Configuring Hystrix Properties to implement Bulk Head Pattern. According to
-			 * Bulk Head Pattern, We create separate thread pools for each micro-service
-			 * restTemplate calls, so, that the slow microservice does not consume all
-			 * threads rendering normal service to eventually become slow due to thread pool
-			 * getting consumed due to slow service.Instead it has its separate thread pool.
-			 **/
+			
+			  // Configuring Hystrix Properties to implement Bulk Head Pattern. According to
+			 // Bulk Head Pattern, We create separate thread pools for each micro-service
+			// restTemplate calls, so, that the slow microservice does not consume all
+		       // threads rendering normal service to eventually become slow due to thread pool
+		      // getting consumed due to slow service.Instead it has its separate thread pool.
+			 
 			threadPoolKey = "UserRatingPool", threadPoolProperties = {
 					// number of concurrent threads microservice call allows
 					@HystrixProperty(name = "coreSize", value = "20"),
