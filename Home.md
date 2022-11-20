@@ -44,7 +44,7 @@ Last N requests to consider. How many of the N requests should fail. Request tim
 
 We need to separate out microservice calls and their fallback methods into their separate classes annotated with @Service respectively as when Spring calls and API wrapped with Hystrix, it gets the Hystrix's proxy instance and it is able to call the fallback method, but, in this particular case, two Hystrix circuit breakers were present in the same API class. When Spring calls the API, it gets the API instance instead of Hystrix proxy,(probably, because it is not able to decide as to which of the two Hystrix circuit breakers will create proxy instance here to be returned to the external call ) which is not able to call fallback methods.
 
-Below is an example of configuring Hystrix and using Bulk Head Pattern `
+Below is an example of configuring Hystrix and using Bulk Head Pattern 
 ```
 @HystrixCommand(fallbackMethod = "getFallbackUserRating",
 
