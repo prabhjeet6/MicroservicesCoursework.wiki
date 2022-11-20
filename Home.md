@@ -3,6 +3,7 @@ Reading List
 https://wso2.com/whitepapers/microservices-in-practice-key-architectural-concepts-of-an-msa/#71 
 https://www.edureka.co/blog/microservices-design-patterns 
 https://www.youtube.com/watch?v=o36vWQCRrp0 https://www.youtube.com/c/JavaBrainsChannel/playlists?view=50&sort=dd&shelf_id=4
+https://microservices.io/patterns/index.html
 
 Fault Tolerance: Determines tolerance of a system to a fault (The whole system goes down | Part of system goes down | there is mechanism to handle the fault so that there is no perceived impact ) Resilience: How many faults can a system tolerate.
 
