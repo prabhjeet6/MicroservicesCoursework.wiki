@@ -51,8 +51,8 @@ when Spring calls and API wrapped with Hystrix, it gets the Hystrix's proxy inst
 
 Below is an example of configuring Hystrix and using Bulk Head Pattern
 `
-...
-@HystrixCommand(fallbackMethod = "getFallbackUserRating",
+
+\@HystrixCommand(fallbackMethod = "getFallbackUserRating",
 			
 			  // Configuring Hystrix Properties to implement Bulk Head Pattern. According to
 			 // Bulk Head Pattern, We create separate thread pools for each micro-service
