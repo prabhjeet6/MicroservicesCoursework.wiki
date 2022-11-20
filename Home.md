@@ -44,3 +44,27 @@ Spring Cloud uses Netflix Hystrix as technology to implement circuit breaker Pat
 
 We need to separate out microservice calls and their fallback methods into their separate classes annotated with @Service respectively as
 when Spring calls and API wrapped with Hystrix, it gets the Hystrix's proxy instance and it is able to call the fallback method, but, in this particular case, two Hystrix circuit breakers were present in the same API class. When Spring calls the API, it gets the API instance instead of Hystrix proxy,(probably, because it is not able to decide as to which of the two Hystrix circuit breakers will create proxy instance here to be returned to the external call ) which is not able to call fallback methods.
+
+Below is an example of configuring Hystrix and using Bulk Head Pattern
+
+@HystrixCommand(fallbackMethod = "getFallbackUserRating",
+			/**
+			 * Configuring Hystrix Properties to implement Bulk Head Pattern. According to
+			 * Bulk Head Pattern, We create separate thread pools for each micro-service
+			 * restTemplate calls, so, that the slow microservice does not consume all
+			 * threads rendering normal service to eventually become slow due to thread pool
+			 * getting consumed due to slow service.Instead it has its separate thread pool.
+			 **/
+			threadPoolKey = "UserRatingPool", threadPoolProperties = {
+					// number of concurrent threads microservice call allows
+					@HystrixProperty(name = "coreSize", value = "20"),
+					// number of requests Queued in buffer
+					@HystrixProperty(name = "maxQueueSize", value = "10")
+
+			}, // configuring Hystrix using commandProperties.
+                         commandProperties = { @HystrixProperty(name = "circuitBreaker.requestVolumeThreshold", value = "5"),
+					@HystrixProperty(name = "circuitBreaker.errorThresholdPercentage", value = "50"),
+					@HystrixProperty(name = "circuitBreaker.sleepWindowInMilliseconds", value = "5000") })
+	public UserRating getUserRating(String userId) {
+        ...
+       }
