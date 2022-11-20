@@ -69,3 +69,20 @@ Below is an example of configuring Hystrix and using Bulk Head Pattern
                     ...
                  }
 ```   
+
+The Hystrix Dashboard displays the health of each circuit breaker in an efficient manner.
+We added following dependencies in Microservices that contain Hystrix circuit breakers.
+```
+<!-- https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-actuator -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+			<!-- <version>2.7.5</version> -->
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-starter-netflix-hystrix-dashboard -->
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-netflix-hystrix-dashboard</artifactId>
+			<version>2.2.10.RELEASE</version> 
+		</dependency>
+```
