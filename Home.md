@@ -88,6 +88,6 @@ We added following dependencies in Microservices that contain Hystrix circuit br
 		</dependency>
 ```
 
-In addition we add we add the `@EnableHystrixDashboard` annotation in the microservice main Configuration class and further, we add `management.endpoints.web.exposure.include=hystrix.stream` property in application.properties file.
+In addition  we add the `@EnableHystrixDashboard` annotation in the microservice main Configuration class and further, we add `management.endpoints.web.exposure.include=hystrix.stream` property in application.properties file.
 
 In order to enable a service to run in multiple environments without modification Externalized configuration microservices pattern suggests to Externalize all application configuration including the database credentials and network location. On startup, a service reads the configuration from an external source. Some of the technologies available corresponding to this Pattern are Apache Zookeeper, ETCD-distributed key value store, HashiCorp Consul and Spring Cloud Configuration Server. 
