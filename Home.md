@@ -94,10 +94,12 @@ In order to enable a service to run in multiple environments without modificatio
 
 I used Spring Cloud Config Server for our purpose. We create a separate Spring Boot Project and include the following dependency and annotate main class with `@EnableConfigServer` 
 
-                ```<dependency>
+                `
+                <dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-config-server</artifactId>
-		</dependency>```
+		</dependency>
+             `
             
 
 Spring Cloud Config Server stores config in a git repository ensuring version history. It uses port 8888 by default. Below are properties set in the Config Server Project.
