@@ -110,7 +110,9 @@ Convention to access properties from Git repo via Spring Config Server
 
 On the other hand, marking a microservice with below dependency, marks it as a client which fetches configuration from centralized Spring config server.
 
-                `<dependency>
+               ``` 
+                <dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-config</artifactId>
-		</dependency>`
+		</dependency>
+              ``` 
