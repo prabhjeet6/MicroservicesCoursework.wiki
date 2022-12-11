@@ -107,3 +107,10 @@ server.port=8888
  ```
 Convention to access properties from Git repo via Spring Config Server
 ` http://host:port/<file-name-without-extension>/<profile>`
+
+On the other hand, marking a microservice with below dependency, marks it as a client which fetches configuration from centralized Spring config server.
+
+                `<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-config</artifactId>
+		</dependency>`
