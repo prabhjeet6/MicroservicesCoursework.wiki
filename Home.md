@@ -94,7 +94,7 @@ In order to enable a service to run in multiple environments without modificatio
 
 I used Spring Cloud Config Server for our purpose. We create a separate Spring Boot Project and include the following dependency and annotate main class with `@EnableConfigServer` 
 
-                <dependency>
+                 <dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-config-server</artifactId>
 		</dependency>
@@ -110,9 +110,9 @@ Convention to access properties from Git repo via Spring Config Server
 
 On the other hand, marking a microservice with below dependency, marks it as a client which fetches configuration from centralized Spring config server.
 
-               ``` 
+               
                 <dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-config</artifactId>
 		</dependency>
-              ``` 
+              
