@@ -116,3 +116,6 @@ On the other hand, marking a microservice with below dependency, marks it as a c
 			<artifactId>spring-cloud-starter-config</artifactId>
 		</dependency>
               
+Mark `spring.config.import=optional:configserver:<Config-server-Url>` in application.properties for Microservices to be able to track config properties from config server.
+
+@RefreshScope marked over a class, marks its properties marked with @Value to be refreshed in the configuration client class with updated configuration server properties on need basis. Whenever updated properties are needed by the client microservice from the configuration server, we use actuator end point e.g. `http://host:port/actuator/refresh for client microservice`
